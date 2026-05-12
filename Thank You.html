@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You 💌 — by Ricky</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #080f1e;
+    --glass: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.12);
+    --gold: #d4af6a;
+    --gold-soft: rgba(212,175,106,0.18);
+    --silver: #c8d6e8;
+    --silver-dim: rgba(200,214,232,0.55);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--navy);
+    color: var(--silver);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: radial-gradient(ellipse at 20% 20%, #0e1e42 0%, #060d1c 50%, #020509 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  canvas#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1.6s ease 0.3s forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .envelope-icon {
+    font-size: 2.6rem;
+    margin-bottom: 0.6rem;
+    filter: drop-shadow(0 0 14px rgba(212,175,106,0.5));
+    animation: floatIcon 5s ease-in-out infinite;
+  }
+
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .card {
+    width: 100%;
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 3.2rem 3rem 2.8rem;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(10,20,60,0.6), 0 0 0 1px rgba(255,255,255,0.04) inset, 0 1px 0 rgba(255,255,255,0.08) inset;
+  }
+
+  .card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    font-weight: 500;
+    color: #f0e9d8;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    text-shadow: 0 0 32px rgba(212,175,106,0.35), 0 0 80px rgba(180,160,120,0.2);
+    margin-bottom: 0.6rem;
+  }
+
+  .by-ricky {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+    opacity: 0.6;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.2rem;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 1.4rem;
+  }
+
+  .card p.sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2.8vw, 1.2rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--silver-dim);
+    max-width: 440px;
+    margin: 0 auto 2.2rem;
+  }
+
+  .btn-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid rgba(212,175,106,0.4);
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(212,175,106,0.08);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+  }
+
+  .btn-open::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-soft);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+  }
+
+  .btn-open:hover { border-color: rgba(212,175,106,0.7); box-shadow: 0 0 28px rgba(212,175,106,0.2); }
+  .btn-open:hover::before { opacity: 1; }
+  .btn-open:active { transform: scale(0.97); }
+  .btn-open span { position: relative; z-index: 1; }
+
+  /* Wish hint */
+  .wish-hint {
+    font-size: 0.78rem;
+    color: rgba(200,214,232,0.28);
+    letter-spacing: 0.09em;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.4s, letter-spacing 0.3s;
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+  }
+  .wish-hint:hover { color: rgba(212,175,106,0.6); letter-spacing: 0.13em; }
+
+  /* Wish box */
+  .wish-box-wrap {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.75s cubic-bezier(0.16,1,0.3,1), opacity 0.5s ease 0.12s;
+    width: 100%;
+  }
+  .wish-box-wrap.visible { max-height: 260px; opacity: 1; }
+
+  .wish-box-inner {
+    margin-top: 1.8rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .wish-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.98rem;
+    color: rgba(200,214,232,0.45);
+    margin-bottom: 0.9rem;
+  }
+
+  .wish-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .wish-input {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 0.62rem 1.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #f0e9d8;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .wish-input::placeholder { color: rgba(200,214,232,0.22); }
+  .wish-input:focus { border-color: rgba(212,175,106,0.45); box-shadow: 0 0 16px rgba(212,175,106,0.12); }
+
+  .btn-wish {
+    background: transparent;
+    border: 1px solid rgba(212,175,106,0.35);
+    border-radius: 50px;
+    padding: 0.58rem 1rem;
+    color: var(--gold);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .btn-wish:hover { border-color: rgba(212,175,106,0.7); background: var(--gold-soft); transform: scale(1.08); }
+  .btn-wish:active { transform: scale(0.95); }
+
+  .wishes-list {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: 100px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .wishes-list::-webkit-scrollbar { display: none; }
+
+  .wish-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.96rem;
+    color: rgba(200,214,232,0.5);
+    text-align: left;
+    animation: wishIn 0.5s ease forwards;
+    opacity: 0;
+  }
+  @keyframes wishIn {
+    from { opacity: 0; transform: translateX(-6px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .wish-star { color: var(--gold); margin-right: 0.45rem; font-style: normal; }
+
+  /* Hidden letter */
+  .hidden-letter {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.8s cubic-bezier(0.16,1,0.3,1), opacity 0.6s ease 0.1s;
+    opacity: 0;
+    width: 100%;
+  }
+  .hidden-letter.open { max-height: 600px; opacity: 1; }
+
+  .letter-inner {
+    margin-top: 2.2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--glass-border);
+    text-align: left;
+  }
+
+  .letter-inner .salutation {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 0.9rem;
+  }
+
+  .letter-inner p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.6vw, 1.12rem);
+    line-height: 1.85;
+    color: var(--silver);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .letter-inner p em { font-style: italic; color: #dbd0ba; }
+
+  .letter-sign {
+    margin-top: 1.4rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--gold);
+    opacity: 0.85;
+    text-shadow: 0 0 18px rgba(212,175,106,0.3);
+  }
+
+  .sparkle-burst { position: fixed; pointer-events: none; z-index: 999; }
+
+  .footer-note {
+    margin-top: 1.8rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(200,214,232,0.22);
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 2.4rem 1.6rem 2.2rem; border-radius: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="page-wrap">
+  <div class="envelope-icon"></div>
+
+  <div class="card">
+    <h1>Thank You for Your Messages</h1>
+    <p class="by-ricky">— by Ricky</p>
+    <div class="divider"></div>
+    <p class="sub">Every word you send means a lot more than you know. This little space holds all my gratitude for you.</p>
+
+    <button class="btn-open" id="openBtn" onclick="openLetter()">
+      <span>Open Your Letter</span>
+    </button>
+
+    <p class="wish-hint" id="wishHint" onclick="toggleWishBox()">✦ &nbsp; make a wish on a shooting star &nbsp; ✦</p>
+
+    <div class="wish-box-wrap" id="wishBox">
+      <div class="wish-box-inner">
+        <p class="wish-label">Type your wish and send it across the sky 🌠</p>
+        <div class="wish-row">
+          <input class="wish-input" id="wishInput" type="text" placeholder="I wish for…" maxlength="70" autocomplete="off" />
+          <button class="btn-wish" onclick="sendWish()" title="Launch your wish">🌠</button>
+        </div>
+        <div class="wishes-list" id="wishesList"></div>
+      </div>
+    </div>
+
+    <div class="hidden-letter" id="hiddenLetter">
+      <div class="letter-inner">
+        <p class="salutation">Dear you,</p>
+        <p>I'll keep every message you've ever sent here and I'll hold them dear. <em>You took a moment out of your day to reach out,</em> and that means more than words can properly hold.</p>
+        <p>Thank you for the messages, the memories, and the love. <em>I will treasure them all.</em></p>
+        <p>Thank you. Truly.</p>
+        <div class="letter-sign">With warmth &amp; gratitude — Ricky ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note">✦ &nbsp; every message matters &nbsp; ✦</p>
+</div>
+
+<script>
+/* ── Stars canvas ── */
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [], W, H;
+
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+
+function mkStar() {
+  return { x: Math.random()*W, y: Math.random()*H,
+           r: Math.random()*1.2+0.2, a: Math.random(),
+           da: (Math.random()*0.004+0.001)*(Math.random()<0.5?1:-1),
+           drift: (Math.random()-0.5)*0.08 };
+}
+
+function initStars() { stars = Array.from({length:240}, mkStar); }
+
+function drawStars() {
+  ctx.clearRect(0,0,W,H);
+  for (const s of stars) {
+    s.a = Math.max(0.05, Math.min(1, s.a+s.da));
+    if (s.a<=0.05||s.a>=1) s.da*=-1;
+    s.x+=s.drift;
+    if (s.x<-2) s.x=W+2; if (s.x>W+2) s.x=-2;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(200,220,255,${s.a*0.7})`; ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+
+resize(); initStars(); drawStars();
+window.addEventListener('resize', resize);
+
+/* ── Shooting star ── */
+function launchShootingStar(wishText) {
+  const sx = Math.random() * W * 0.35 + 20;
+  const sy = Math.random() * H * 0.25 + 20;
+  const angle = 0.4 + Math.random() * 0.25;
+  const spd = 13 + Math.random() * 7;
+  let x = sx, y = sy, life = 0, maxLife = 60;
+  const trail = [];
+
+  (function draw() {
+    if (life > maxLife) return;
+    life++;
+    x += Math.cos(angle)*spd; y += Math.sin(angle)*spd;
+    trail.push({x, y, a:1});
+    for (const t of trail) t.a -= 0.035;
+
+    /* head glow */
+    const grd = ctx.createRadialGradient(x,y,0, x,y,7);
+    grd.addColorStop(0, `rgba(255,252,220,${0.9*(1-life/maxLife)})`);
+    grd.addColorStop(1, 'rgba(255,252,220,0)');
+    ctx.beginPath(); ctx.arc(x,y,7,0,Math.PI*2);
+    ctx.fillStyle=grd; ctx.fill();
+
+    /* tail */
+    for (let i=Math.max(0,trail.length-30); i<trail.length; i++) {
+      const t=trail[i], frac=i/trail.length;
+      if (t.a<=0) continue;
+      ctx.beginPath(); ctx.arc(t.x,t.y,frac*1.6,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,240,190,${t.a*frac*0.85})`; ctx.fill();
+    }
+
+    /* wish text that fades in then out */
+    if (wishText && life>4 && life<45) {
+      const alpha = life<12 ? (life-4)/8 : Math.max(0,(45-life)/12);
+      ctx.save();
+      ctx.font = `italic 12px 'Cormorant Garamond', serif`;
+      ctx.fillStyle = `rgba(212,175,106,${alpha*0.85})`;
+      ctx.fillText('"' + wishText + '"', x+10, y-12);
+      ctx.restore();
+    }
+
+    requestAnimationFrame(draw);
+  })();
+}
+
+/* ── Wish feature ── */
+let wishBoxOpen = false;
+
+function toggleWishBox() {
+  wishBoxOpen = !wishBoxOpen;
+  const box = document.getElementById('wishBox');
+  const hint = document.getElementById('wishHint');
+  box.classList.toggle('visible', wishBoxOpen);
+  hint.textContent = wishBoxOpen
+    ? '✦   close wishing window   ✦'
+    : '✦   make a wish on a shooting star   ✦';
+  if (wishBoxOpen) setTimeout(()=>document.getElementById('wishInput').focus(), 400);
+}
+
+function sendWish() {
+  const input = document.getElementById('wishInput');
+  const text = input.value.trim();
+  if (!text) { input.focus(); return; }
+  input.value = '';
+
+  launchShootingStar(text);
+  spawnSparklesAt(input);
+
+  const list = document.getElementById('wishesList');
+  const item = document.createElement('div');
+  item.className = 'wish-item';
+  item.innerHTML = `<span class="wish-star">✦</span>${text}`;
+  list.prepend(item);
+  while (list.children.length > 5) list.removeChild(list.lastChild);
+}
+
+document.getElementById('wishInput').addEventListener('keydown', e => {
+  if (e.key==='Enter') sendWish();
+});
+
+/* ── Open letter ── */
+let letterOpen = false;
+
+function openLetter() {
+  if (letterOpen) return;
+  letterOpen = true;
+  const btn = document.getElementById('openBtn');
+  btn.disabled=true; btn.style.opacity='0.4'; btn.style.cursor='default';
+  document.getElementById('hiddenLetter').classList.add('open');
+  spawnSparkles();
+}
+
+function spawnSparkles() {
+  const btn = document.getElementById('openBtn');
+  const r = btn.getBoundingClientRect();
+  spawnSparklesAt(btn, r.left+r.width/2, r.top+r.height/2);
+}
+
+function spawnSparklesAt(el, cx, cy) {
+  if (cx===undefined) { const r=el.getBoundingClientRect(); cx=r.left+r.width/2; cy=r.top+r.height/2; }
+  const colors=['#d4af6a','#f0e9d8','#a8c4e0','#c8d6e8','#fff8e7'];
+  for (let i=0; i<22; i++) {
+    const dot=document.createElement('div');
+    dot.className='sparkle-burst';
+    const angle=(Math.PI*2/22)*i+Math.random()*0.3;
+    const dist=50+Math.random()*90, size=2+Math.random()*3;
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    dot.style.cssText=`left:${cx}px;top:${cy}px;width:${size}px;height:${size}px;border-radius:50%;background:${color};box-shadow:0 0 ${size*2}px ${color};transform:translate(-50%,-50%);`;
+    document.body.appendChild(dot);
+    const tx=Math.cos(angle)*dist, ty=Math.sin(angle)*dist;
+    dot.animate([
+      {transform:'translate(-50%,-50%) scale(1)',opacity:1},
+      {transform:`translate(calc(-50% + ${tx}px),calc(-50% + ${ty}px)) scale(0)`,opacity:0}
+    ],{duration:600+Math.random()*500,easing:'cubic-bezier(0,0,0.4,1)',fill:'forwards'}).onfinish=()=>dot.remove();
+  }
+}
+</script>
+</body>
+</html>
